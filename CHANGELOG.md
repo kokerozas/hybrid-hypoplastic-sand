@@ -11,6 +11,8 @@ Same model and results as v2026.10: in `model/` only comments and the text of th
   control with the previous form of the detector.
 - `README.md` and `NOTICE.md`: how the form of y_δ was developed and tested.
 - `docs/NOMENCLATURE.md`: line numbers of `model/` for this version.
+- Verified on 2026-10-30 with MATLAB R2020a: `reproduce_thesis` 113 checks, 113 EXACT, largest difference
+  0.0e+00 (9.3 min); `tests/test_ydelta` `RESULT: PASS`.
 
 ## v2026.10
 

@@ -81,8 +81,8 @@ core). Each check is reported as EXACT (relative difference ≤ 1e-12), MATCH (c
 within 0.01 cycles, monotonic quantities within a relative 1e-3) or FAIL; both differences are absolute
 when the reference value is 0. On the platform of the reference run all
 checks are expected to be EXACT; on another release or processor a difference of one integration step
-is possible and shows up as MATCH. Verified on 2026-10-16 with MATLAB R2020a: 113 checks, 113 EXACT,
-largest difference 0.0e+00, in 10.1 min.
+is possible and shows up as MATCH. Verified with MATLAB R2020a on 2026-10-16 (v2026.10, 10.1 min) and on
+2026-10-30 (v2026.10.1, 9.3 min): 113 checks, 113 EXACT, largest difference 0.0e+00.
 
 ## Test of the detector y_δ
 
@@ -95,7 +95,8 @@ checks, on synthetic states and without integrating, the six requirements of the
 cyclic memory (section "Cyclic memory and the detector y_δ") on 1000 random states with each parameter
 set, and a negative control:
 the previous form of the detector (`parms(36) = 0`) must fail the first three. It prints one line per
-check and `RESULT: PASS`, takes seconds, and also runs in GNU Octave.
+check and `RESULT: PASS`, takes seconds, and also runs in GNU Octave. Verified on 2026-10-30 with MATLAB
+R2020a and GNU Octave 8.4.0: `RESULT: PASS`.
 
 Model against test, cycles to initial liquefaction:
 
