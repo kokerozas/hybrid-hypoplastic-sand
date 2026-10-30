@@ -48,7 +48,6 @@ while T_j<1.0
         y_kp1 = y_j;
         code  = 1;
         return
-% 		error('    execution stopped in HYPO_UPDATE')
     end
     
 % build Runge-Kutta functions
@@ -56,19 +55,16 @@ while T_j<1.0
 
 	[E,S] =  constraints(k,y_j);
     [KRK_1]=f_hyp(y_j,S,E,V,parms);
-%     KRK_1(20) = y_j(21:26,1)'*n_dir;
     
 	y_2=y_j+(DT_j/2.0)*KRK_1;
 
 	[E,S] = constraints(k,y_2);
 	[KRK_2]=f_hyp(y_2,S,E,V,parms);
-%     KRK_2(20) = y_2(21:26,1)'*n_dir;
     
 	y_3=y_j-DT_j*KRK_1+2.0*DT_j*KRK_2;
 
     [E,S] = constraints(k,y_3);
 	[KRK_3]=f_hyp(y_3,S,E,V,parms);
-%     KRK_3(20) = y_3(21:26,1)'*n_dir;
 % form approximate solution of 2nd and 3rd order
     
 	y_hat=y_j+DT_j*KRK_2;
@@ -130,7 +126,6 @@ while T_j<1.0
 		DT_j=min(4.0*DT_j,NSS);
 		DT_j=min((1.0-T_j),DT_j);
 
-%          disp([label,num2str(T_j,4),' - DT = ',num2str(DT_j,4)])
         
 	else
 
@@ -139,7 +134,6 @@ while T_j<1.0
 		label=' -- hypoplastic integration -- rejected; T = ';
 		DT_j=max(0.25*DT_j,NSS);
 
-%          disp([label,num2str(T_j,'single'),' - DT = ',num2str(DT_j,'single')])
 					
     end
     

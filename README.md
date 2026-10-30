@@ -84,6 +84,19 @@ checks are expected to be EXACT; on another release or processor a difference of
 is possible and shows up as MATCH. Verified on 2026-10-16 with MATLAB R2020a: 113 checks, 113 EXACT,
 largest difference 0.0e+00, in 10.1 min.
 
+## Test of the detector y_δ
+
+```matlab
+cd tests
+test_ydelta
+```
+
+checks, on synthetic states and without integrating, the six requirements of the detector y_δ of the
+cyclic memory (section "Cyclic memory and the detector y_δ") on 1000 random states with each parameter
+set, and a negative control:
+the previous form of the detector (`parms(36) = 0`) must fail the first three. It prints one line per
+check and `RESULT: PASS`, takes seconds, and also runs in GNU Octave.
+
 Model against test, cycles to initial liquefaction:
 
 | test | N model | N test |
@@ -100,10 +113,11 @@ position inside the cycle, as in the thesis runs; both give the cycle of the sam
 
 ```
 driver_HYP_istr.m   input_data.m   init_state.m   xyplot_vmh.m   reproduce_thesis.m
-model/        the constitutive core: 12 files, byte-identical to the calibrated core (docs/MD5.csv;
-              updateModel.m is the copy with the progress messages commented out)
+model/        the constitutive core: 12 files with the code statements of the calibrated core of the
+              thesis (docs/MD5.csv); updateModel.m is the variant without progress messages
 params/       params_KFS.m, params_BBS.m: material constants, initial internal state, published tests
 tools/        cyclic_test.m (TCU cycle by cycle), cycles_halfwave.m, read_index.m
+tests/        test_ydelta.m: requirements of the detector y_δ
 data/KFS/     test data of Wichtmann & Triantafyllidis (2016) used in the thesis (TCU, TMD, TMU, TMU2, OED)
 data/BBS/     README only: the Bío-Bío data are not redistributed
 reference/    reference values for reproduce_thesis.m
@@ -117,10 +131,9 @@ which differ only in the error tolerance and in four slots of the semifluidized 
 Brown et al. 2024 in Fig. 11). `parms(34)` is **η**, the rate of the cyclic memory, and `parms(35)` is **κ**, the rate of the
 monotonic memory; earlier versions named them the other way round, and the state slots keep the
 historical names `Strain_total` (y(28) = ε_cyc) and `Strain_total2` (y(30) = ε_mon)
-(`docs/NOMENCLATURE.md`). The comments inside `model/` are in Spanish and refer to the development
-record of the thesis; they do not affect the results. Some of them quote superseded values or
-conclusions (for example `model/M_istr.m` L95–103 and L126–132): the values that run are those in
-`params/`, and where a comment disagrees with the manuscript, the manuscript governs.
+(`docs/NOMENCLATURE.md`). The comments of `model/` are in English since v2026.10.1. With respect to
+v2026.10, whose `model/` is byte-identical to the calibrated core of the thesis, only comments and the
+text of three messages changed; `docs/MD5.csv` lists the MD5 of both versions.
 
 Sign convention: the constitutive equations work with compression negative; the state `y0`, the
 loading path, the outputs and the data use compression positive. `model/updateModel*.m` cross the
@@ -140,11 +153,17 @@ chi           = chi_0 + eps_cyc * (chi_max - chi_0)
 ```
 
 with ρ = ‖δ‖/R ≤ 1, δ̂ = δ/‖δ‖ and ⟨·⟩ the Macaulay bracket. The detector is `yh` in
-`model/M_istr.m` (L86–92) and is selected by `parms(36) = 1`, which both parameter files enforce; the
+`model/M_istr.m` (L74–80) and is selected by `parms(36) = 1`, which both parameter files enforce; the
 map from each equation to its line of code is in `docs/NOMENCLATURE.md`.
 
-The form of the detector y_δ was searched for and tested with the assistance of Claude (Anthropic);
-the author reviewed it and takes responsibility for it.
+The form of y_δ was developed with the assistance of Claude (Anthropic) by a procedure based on
+requirements and automated tests. The requirements were fixed before any candidate form was
+evaluated: y_δ bounded in [0, 1], independent of the stress level and of the step size, exactly zero at
+a reversal, ε_cyc kept in [0, 1], and continuity as ‖ε̇‖ → 0. Candidate forms were screened on stored
+state histories of element tests. The selected one entered `model/M_istr.m` behind the switch
+`parms(36)`; with the switch off the code reproduced the stored results to round-off.
+`tests/test_ydelta.m` checks the six requirements. The author ran the tests, reviewed the code and
+takes responsibility for it.
 
 ## Data
 
@@ -199,7 +218,7 @@ model and the files written for this repository. The integration driver and the 
 constitutive driver of C. Tamagnini (2012) with the modifications for hypoplasticity of D. Mašín,
 freely available from https://soilmodels.com without an explicit license; their original portions are
 not covered by the MIT License and remain the work of their authors, as do the KFS data. `NOTICE.md` gives the status of every file.
-Please cite this software as in `CITATION.cff`; release v2026.10 is archived at Zenodo,
+Please cite this software as in `CITATION.cff`. Each release is archived at Zenodo; v2026.10:
 [doi:10.5281/zenodo.23439637](https://doi.org/10.5281/zenodo.23439637).
 
 Questions and problems: GitHub Issues of this repository.

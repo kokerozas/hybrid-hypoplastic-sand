@@ -1,6 +1,6 @@
 function F = f_hyp(y,S,E,V,parms)
 
-% F_EP: computes RHS of the evolution ODE for plastic processes
+% F_HYP: right-hand side of the evolution equations of the state y under the mixed control
 %
 
 M=[1,  0,  0,  0,  0,  0
@@ -35,15 +35,8 @@ depsaux = A\V;
 
 [Lep,Nep,Hep,Ftensor_dot,H, Se, dE,p,FF,dZZ,~,ldot2] = hyp_stif(y,parms,depsaux);
 
-% ===== R3b (2026-07-16): chimax por ESTADO — parms(40)=k_chi, parms(41)=psi_ref =====
-% chimax_eff = parms(29)*exp(k_chi*(psi - psi_ref)), psi = e - e_c(p) local.
-% Resuelve el residuo de densidad-suelta (reporte 31): el techo del ramp
-% chi(eps_cyc) es mayor para estados sueltos (mas proteccion en ensayos
-% largos), constante para densos. UNA constante nueva (k_chi); psi_ref es el
-% estado de anclaje DECLARADO (serie densa TCUI18-20, -0.181), no libre.
-% parms(40)=0 o ausente => parms_mi=parms BIT-EXACTO. Sin cambio de firma:
-% se pasa una copia local de parms con (29) reescalado a M_istr.
-% Port (kchi=3.6): t8 0.76 | t9 0.96 | t10 0.89 | t18 1.03 | t19 1.00 | t20 0.99.
+% Optional state dependence of chi_max, parms(40) = k_chi and parms(41) = psi_ref. Not part of
+% the published model: both parameter files set k_chi = 0.
 parms_mi = parms;
 if numel(parms) >= 40 && parms(40) ~= 0
     psi_r3b = y(13,1) - parms(8)*exp(-(3*p/parms(5))^parms(6));
@@ -51,19 +44,6 @@ if numel(parms) >= 40 && parms(40) ~= 0
     parms_mi(29) = parms(29)*exp(parms(40)*(psi_r3b - psiref_r3b));
 end
 
-% B = -Lep\Nep;
-% norm_deps = sqrt(depsaux'*M2*depsaux);
-% norm_B    = sqrt(B'*M*B);
-% norm_Bdeps= sqrt((B'*M2*depsaux)^2);
-% cos_w= norm_Bdeps/(norm_deps*norm_B);
-% % 
-% Nep = Nep*cos_w^2;
-
-% % --- Toggle plástico global (ej.: parms(34)=0 apaga)
-% plastic_on = (numel(parms) >= 34) && (parms(34) ~= 0);
-% if ~plastic_on
-%     Nep(:,:) = 0;   % corta la rama “plástica” hipoplástica
-% end
 
 %% compute A matrix and solve for deps
 
@@ -72,7 +52,7 @@ A    = S*Maux+E;
 depsaux = A\V;
 
 [Mep,Hdel,dStrain,dStrain2]=M_istr(Lep,Nep,depsaux,istrain,parms_mi,y(28,1),FF,y(30,1));
-Mep = Mep*(1/3*(1-Se)*(kron_delta.*kron_delta') + Se*eye(6));   % 145 (2026-09-12): la identidad de 4o orden es eye(6) en Voigt ingenieril; con M2 el bloque de corte recibia Se/2
+Mep = Mep*(1/3*(1-Se)*(kron_delta.*kron_delta') + Se*eye(6));  % M^new = M [(1 - S_e)/3 I (x) I + S_e I4] (semifluidized state)
 
 
 A    = S*Mep+E;
@@ -81,7 +61,7 @@ depsinit = depsMNR;
 sigpresc = Mep*depsMNR;
 
 [Mep,Hdel,dStrain,dStrain2]=M_istr(Lep,Nep,depsMNR,istrain,parms_mi,y(28,1),FF,y(30,1));
-Mep = Mep*(1/3*(1-Se)*(kron_delta.*kron_delta') + Se*eye(6));   % 145 (2026-09-12): la identidad de 4o orden es eye(6) en Voigt ingenieril; con M2 el bloque de corte recibia Se/2
+Mep = Mep*(1/3*(1-Se)*(kron_delta.*kron_delta') + Se*eye(6));  % M^new = M [(1 - S_e)/3 I (x) I + S_e I4] (semifluidized state)
 
 %% Modified Newton-Raphson interations for correction of deps
 stresscontrol=zeros(6,1);
@@ -117,7 +97,7 @@ if isstresscont > 0
         itererror=sqrt(unbalsig'*M*unbalsig);
 
         [Mep,Hdel,dStrain,dStrain2]=M_istr(Lep,Nep,depsMNR,istrain,parms_mi,y(28,1),FF,y(30,1));
-        Mep = Mep*(1/3*(1-Se)*(kron_delta.*kron_delta') + Se*eye(6));   % 145 (2026-09-12): la identidad de 4o orden es eye(6) en Voigt ingenieril; con M2 el bloque de corte recibia Se/2
+        Mep = Mep*(1/3*(1-Se)*(kron_delta.*kron_delta') + Se*eye(6));  % M^new = M [(1 - S_e)/3 I (x) I + S_e I4] (semifluidized state)
 
   end
   if iter >= max_iter
@@ -138,13 +118,7 @@ F(27,1) = dE;
 F(28,1) = dStrain;
 F(29,1) = dZZ;
 F(30,1) = dStrain2;
-% ===== E4 paso 3 (2026-07-06, hallazgo C-04/P16): l_dot2 = 0 =====
-% y(31)=lint2 era una integracion MUERTA: ningun modulo consume lint2 y la
-% norma de error del RK la excluye (hypo_update: active_idx=[20:26,28,30]).
-% Se anula para eliminar la deriva inerte. Verificacion: E01 (sin cambios)
-% + driver 'compare' (max|dif| <= 1e-10 vs TCU_baseline_E4.csv).
-% Linea original:
-% F(31,1) = ldot2;%
+% slot 31 is not used
 F(31,1) = 0;
 
 

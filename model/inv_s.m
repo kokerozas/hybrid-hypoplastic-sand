@@ -3,13 +3,13 @@ function [p,q,z] = inv_s(sigma)
 % INV_S: Invariants of the stress tensor sigma
 %        stored as a (6x1) vector in Voigt notation 
 %
-%        p = -tr(sig)/3   (compresion NEGATIVA: p > 0; 2026-09-19, rep. 152)
+%        p = -tr(sig)/3   (compression negative: p > 0)
 %        q=sqrt((3/2)*tr(s*s))
 %        z = sin(3*theta), theta = Lode angle
 %
 
-persistent p_clamp_avisado   % E4-P17: aviso unico del clamp de p
-fact=-1/3;   % 2026-09-19 (rep. 152): compresion NEGATIVA, p = -tr(sigma)/3 > 0. El mismo fact en temp1 deja z = sin(3 theta) como antes (+1 en compresion triaxial)
+persistent p_clamp_avisado  % the lower bound of p is reported once per session
+fact=-1/3;  % compression negative; z = sin(3 theta) = +1 in triaxial compression
 m=[1;  1;  1;  0;  0;  0];
 M=[1,  0,  0,  0,  0,  0
    0,  1,  0,  0,  0,  0
@@ -19,24 +19,18 @@ M=[1,  0,  0,  0,  0,  0
    0,  0,  0,  0,  0,  2];
 
 p=fact*m'*sigma;
-% ===== E4-P17 (2026-07): clamp de presion media DOCUMENTADO =====
-% Politica: p se acota inferiormente a p_tol = 1e-4 kPa. Consecuencias:
-% (a) no hay division por cero aguas abajo (T/(3p), q/p, p/pth);
-% (b) pr = p/pth nunca es negativo => la potencia Se = pr^lambda es real;
-% (c) cerca de licuacion (p -> 0) el estado se evalua en p = p_tol
-%     (mal condicionamiento posible de Lep\Nep: vigilar, no error).
-% Antes era SILENCIOSO (hallazgo C-03/P17): ahora avisa UNA vez por
-% sesion la primera vez que actua. El clamp NO cambia: resultados
-% identicos. Documentar tambien en tesis Ap.B (E5).
+% Lower bound of the mean stress, p >= 1e-4 kPa: no division by zero downstream (T/(3p), q/p,
+% p/p_th), and p_r = p/p_th >= 0 so that S_e = p_r^lambda is real. Near liquefaction the state
+% is then evaluated at p = 1e-4 kPa. The bound is reported once per session.
 if p < 0.0001
     if isempty(p_clamp_avisado)
         warning('inv_s:p_clamp', ...
-            'inv_s: p = %.3e kPa < 1e-4 -> clamp a 1e-4 kPa (aviso unico por sesion; E4-P17).', p);
+            'inv_s: p = %.3e kPa < 1e-4 kPa, set to 1e-4 kPa (reported once per session).', p);
         p_clamp_avisado = true;
     end
     p = 0.0001;
 end
-s=sigma+p*m;   % desviador: sigma - (tr sigma/3) I = sigma + p I  (2026-09-19)
+s=sigma+p*m;  % deviator: sigma - tr(sigma)/3 I = sigma + p I
 sn=s'*(M*s);
 
 q=sqrt(3*sn/2);

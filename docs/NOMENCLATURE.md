@@ -96,18 +96,18 @@ of `model/` that implement them. `model/` is fixed by `docs/MD5.csv`, so the lin
 |---|---|---|
 | metric for Voigt vectors with engineering shear, M2 = diag(1,1,1,½,½,½) | `M2` | `M_istr.m` L7–12 |
 | χ = χ₀ + ε_cyc (χ_max − χ₀) | `chi`; χ₀ = `parms(16)`, χ_max = `parms(29)`, ε_cyc = `Strain_total` = y(28) | `M_istr.m` L25, L28 |
-| ρ = ‖δ‖/R, at most 1 | `istrain_norm`, `rho` | `M_istr.m` L32, L41–45 |
-| δ̂ = δ/‖δ‖ | `istrain_dir` | `M_istr.m` L36–38 |
-| δ̂ : ε̇ | `istraindir_D` | `M_istr.m` L40 |
-| ‖ε̇‖ | `dev_strain_rate_norm` (the full norm, despite the name), `norm_deps_M2` | `M_istr.m` L73, L87 |
-| y_δ = ρ^χ ⟨δ̂ : ε̇⟩ / ‖ε̇‖ (parms(36) = 1) | `yh` | `M_istr.m` L86–92 |
-| η | `eta_rate_cyc` = `parms(34)` | `M_istr.m` L104–108 |
-| dε_cyc/dt = η (1 − y_δ − ε_cyc) ‖ε̇‖ | `d_strain` | `M_istr.m` L117 |
-| ρ^χ in the stiffness (intergranular strain) | `Mep` | `M_istr.m` L51, L61–63, L67 |
-| integration of ε_cyc | `F(28,1) = dStrain` | `f_hyp.m` L74, L83, L119, L138 |
-| ε_cyc in the error norm of the integrator | `active_idx` | `hypo_update.m` L84 |
+| ρ = ‖δ‖/R, at most 1 | `istrain_norm`, `rho` | `M_istr.m` L31, L40–44 |
+| δ̂ = δ/‖δ‖ | `istrain_dir` | `M_istr.m` L35–37 |
+| δ̂ : ε̇ | `istraindir_D` | `M_istr.m` L39 |
+| ‖ε̇‖ | `dev_strain_rate_norm` (the full norm, despite the name), `norm_deps_M2` | `M_istr.m` L66, L75 |
+| y_δ = ρ^χ ⟨δ̂ : ε̇⟩ / ‖ε̇‖ (parms(36) = 1) | `yh` | `M_istr.m` L74–80 |
+| η | `eta_rate_cyc` = `parms(34)` | `M_istr.m` L84–88 |
+| dε_cyc/dt = η (1 − y_δ − ε_cyc) ‖ε̇‖ | `d_strain` | `M_istr.m` L96 |
+| ρ^χ in the stiffness (intergranular strain) | `Mep` | `M_istr.m` L50, L55–57, L60 |
+| integration of ε_cyc | `F(28,1) = dStrain` | `f_hyp.m` L54, L63, L99, L118 |
+| ε_cyc in the error norm of the integrator | `active_idx` | `hypo_update.m` L80 |
 
-ε_cyc is not mirrored at the boundary (`espejo_estado.m` L15 changes slots 1:12 and 14:25 only), and
+ε_cyc is not mirrored at the boundary (`espejo_estado.m` L12 changes slots 1:12 and 14:25 only), and
 δ̂ : ε̇ and ‖ε̇‖ are the same in both sign conventions, so y_δ is too.
 
 ## Sign convention

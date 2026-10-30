@@ -1,5 +1,17 @@
 # Changelog
 
+## v2026.10.1
+
+Same model and results as v2026.10: in `model/` only comments and the text of three messages changed.
+
+- Comments of `model/` in English: development notes, references to internal reports and commented-out
+  code removed. The code statements are those of v2026.10, whose `model/` is byte-identical to the
+  calibrated core of the thesis; `docs/MD5.csv` lists the MD5 of both versions.
+- `tests/test_ydelta.m`: the six requirements of the detector y_δ of the cyclic memory and a negative
+  control with the previous form of the detector.
+- `README.md` and `NOTICE.md`: how the form of y_δ was developed and tested.
+- `docs/NOMENCLATURE.md`: line numbers of `model/` for this version.
+
 ## v2026.10
 
 First public release. Supporting code of the MSc thesis of J. Rozas P. (Universidad Católica de la

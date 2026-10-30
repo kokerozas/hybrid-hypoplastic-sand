@@ -35,7 +35,7 @@ dx = DX./nstep;  % increment size for each sp branch
 
 kstep = 1;
 
-[p,q,z] = inv_s(0 - sig);        % 2026-09-19 (rep. 152): inv_s/inv_e reciben tension y deformacion del MODELO (compresion negativa); p, q, eps_v, eps_s salen ingenieriles
+[p,q,z] = inv_s(0 - sig);  % invariants of the stress and strain of the model (compression negative)
 [epsv,epss] = inv_e(0 - eps);
 
 SS(kstep,:)=sig';
@@ -48,9 +48,6 @@ HARD(kstep,:)=[qint'];
 
 for i=1:nspb
     
-    % disp(' ')
-	% disp(['STRESS PATH BRANCH # ', int2str(i)])
-	% disp(' ')
 
 	n=nstep(i);
 	k=icode(i);
@@ -61,7 +58,6 @@ for i=1:nspb
 	for j=1:n
 
 		kstep=kstep+1;
-		% disp(['STEP # ',int2str(kstep-1)])
  
 % load vector V
 
@@ -73,14 +69,9 @@ for i=1:nspb
 
 %  hypoplastic evolution equation
 
-% E4-P20 (2026-07, reporte 17): antes se ignoraba el code de salida de
-% hypo_update => si el substepping excedia el maximo (code=1) el estado
-% quedaba TRUNCADO en silencio y el driver seguia integrando basura.
-% Mismo patron que updateModel_stress L90-94. Inerte para el pipeline
-% TCU actual (que usa updateModel_stress).
-% ----- frontera laboratorio/modelo (2026-09-19, rep. 152): el nucleo integra en compresion
-%       NEGATIVA (von Wolffersdorff 1996); y_k, V, SS, EE, HARD siguen en compresion POSITIVA.
-%       espejo_estado es una involucion exacta (0 - x en las ranuras impares); 0 - V idem.
+% The core integrates in the convention of the model (compression negative); y_k, V, SS, EE
+% and HARD stay in the laboratory convention (compression positive). espejo_estado is an exact
+% involution, and so is 0 - V. The branch stops if the substepping fails (code = 1).
         [y_k , code] = hypo_update(espejo_estado(y_k),0 - V,parms,k);
         y_k = espejo_estado(y_k);
 
@@ -94,11 +85,10 @@ for i=1:nspb
 		sig  = y_k(7:12,1);
 		qint = y_k(13:ny,1);
 
-        [p,q,z] = inv_s(0 - sig);        % 2026-09-19 (rep. 152): inv_s/inv_e reciben tension y deformacion del MODELO (compresion negativa); p, q, eps_v, eps_s salen ingenieriles
+        [p,q,z] = inv_s(0 - sig);  % invariants of the stress and strain of the model (compression negative)
         [epsv,epss] = inv_e(0 - eps);
         
 % move final states into stress and strain path vectors
-%         plot(eps(1),sig(1)-sig(3),'o'); hold on; pause(0.0002)
         SS(kstep,:)=sig';
         EE(kstep,:)=eps';
         INV_S(kstep,:)=[p,q,z];

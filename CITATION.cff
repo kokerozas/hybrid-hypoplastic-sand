@@ -19,7 +19,7 @@ abstract: >-
   results of the accompanying MSc thesis.
 # MIT covers the work of J. Rozas P.; the original portions of the driver and data/KFS: NOTICE.md
 license: MIT
-version: "2026.10"
+version: "2026.10.1"
 keywords:
   - hypoplasticity
   - constitutive modelling

@@ -28,11 +28,12 @@ quoted in `driver_HYP_istr.m`. The modifications and the constitutive equations 
 (copyright 2026 J. Rozas P.) are under the MIT License. `espejo_estado.m`, `params/`, `tools/`,
 `reproduce_thesis.m`, `reference/`, the documentation (`*.md`, `docs/`) and the metadata
 (`CITATION.cff`, `.gitignore`, `.gitattributes`) are entirely by J. Rozas P. and are under the MIT
-License.
+License. `tests/` is under the MIT License.
 
-The form of the detector y_δ of the cyclic memory (`model/M_istr.m` L86–92) was searched for and
-tested with the assistance of Claude (Anthropic); the author reviewed it and takes responsibility
-for it.
+The form of the detector y_δ of the cyclic memory (`model/M_istr.m` L74–80) and its test
+`tests/test_ydelta.m` were developed with the assistance of Claude (Anthropic) by a procedure based on
+requirements and automated tests (`README.md`, "Cyclic memory and the detector y_δ"). The author
+reviewed them and takes responsibility for them.
 
 Bardet, J.P., Choucair, W. (1991). A linearized integration technique for incremental constitutive
 equations. *International Journal for Numerical and Analytical Methods in Geomechanics* 15(1), 1–19.
