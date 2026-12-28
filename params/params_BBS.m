@@ -28,7 +28,7 @@ assert(any(strcmp(set, {'cyclic', 'monotonic'})), 'params_BBS: set must be ''cyc
 %% integration
 max_ksub = 1000;   err_tol = 1.0e-4;   tol_NR = 1.0e-10;
 
-%% hypoplasticity (von Wolffersdorff 1996) with the friction ramp
+%% base law (Wu et al. 2017, in the form of Qian et al. 2023) with the friction ramp
 phi_c = 36.0;    h_s = 6.08e6;    n = 0.3020;
 e_d0  = 0.596;   e_c0 = 0.958;    e_i0 = 1.150*0.958;      % = 1.1017
 alpha = 0.48;    b_phi = 0.1;     r_KG = 1.13;   c = 0;

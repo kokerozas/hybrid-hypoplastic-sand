@@ -1,5 +1,19 @@
 # Changelog
 
+## v2026.12
+
+Same model and results as v2026.10.1: `model/` is byte-identical, and in the other `.m` files only
+comments changed.
+
+- The documentation names the base law of the model: Wu et al. (2017) in the form of Qian et al. (2023).
+  Earlier versions named von Wolffersdorff (1996) (`README.md`, `CITATION.cff`, `driver_HYP_istr.m`,
+  `params/`).
+- The cyclic memory follows Poblete et al. (2016), Fuentes et al. (2020) and Duque et al. (2020).
+- `README.md`: criterion of each count of cycles to liquefaction, why Karlsruhe fine sand has two
+  parameter sets, and which tests of the database are not included.
+- The DOI in `README.md` is the one that always leads to the latest release.
+- `CITATION.cff`: shorter title and updated abstract.
+
 ## v2026.10.1
 
 Same model and results as v2026.10: in `model/` only comments and the text of three messages changed.

@@ -26,7 +26,7 @@ max_ksub = 1000;      % maximum number of substeps per step
 err_tol  = 1.0e-3;    % normalized error tolerance of the adaptive Runge-Kutta 3(2)
 tol_NR   = 1.0e-10;   % tolerance of the Newton iteration under mixed or stress control
 
-%% hypoplasticity (von Wolffersdorff 1996) with the friction ramp
+%% base law (Wu et al. 2017, in the form of Qian et al. 2023) with the friction ramp
 phi_c = 33.11;    h_s = 4e6;    n = 0.27;                 % critical friction angle [deg], granular hardness [kPa], exponent
 e_d0  = 0.677;    e_c0 = 1.054;  e_i0 = 1.212;            % limit void ratios at p = 0
 alpha = 0.8311;   b_phi = 0.1114;                          % pycnotropy exponent; ramp of the mobilized friction with eps_mon

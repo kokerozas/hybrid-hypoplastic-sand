@@ -1,7 +1,8 @@
 # Bío-Bío sand: data not included
 
-The measured curves of Bío-Bío sand are not redistributed. The model does not need them: the published
-tests run from the initial states tabulated in `params/params_BBS.m`.
+The measured curves of Bío-Bío sand belong to the studies listed here and are not redistributed. The
+model does not need them: the published tests run from the initial states tabulated in
+`params/params_BBS.m`.
 
 | test | source | initial state in `params_BBS.m` |
 |---|---|---|

@@ -13,10 +13,10 @@
 %   updateModel  integration over the loading path (updateModel_stress for stress amplitudes)
 %   xyplot_vmh   plots
 %
-% The constitutive equations in model/ are those of the thesis: hypoplasticity of von Wolffersdorff
-% (1996), intergranular strain of Niemunis & Herle (1997), fabric of Liao et al. (2022),
-% semifluidized state of Barrero et al. (2020) in the form of Liao et al. (2022), and the cyclic and
-% monotonic strain memories with the friction ramp.
+% The constitutive equations in model/ are those of the thesis: base law of Wu et al. (2017) in the
+% form of Qian et al. (2023), intergranular strain of Niemunis & Herle (1997), fabric of Liao et al.
+% (2022), semifluidized state of Barrero et al. (2020) in the form of Liao et al. (2022), and the
+% cyclic and monotonic strain memories with the friction ramp.
 %
 % Usage: edit block 1 of input_data.m (sand, test, published test or your own state) and run this
 % script. To rerun the main numbers of the thesis (113 values, see README.md), run reproduce_thesis.m.

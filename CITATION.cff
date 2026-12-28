@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 title: >-
-  hybrid-hypoplastic-sand: a hybrid hypoplastic model for sands with fabric
-  evolution, semifluidized state and coupled strain memory (MATLAB)
+  hybrid-hypoplastic-sand: a hybrid hypoplastic model for sands under monotonic
+  and cyclic loading (MATLAB)
 message: If you use this software, please cite it as below.
 type: software
 authors:
@@ -11,15 +11,15 @@ authors:
 repository-code: https://github.com/kokerozas/hybrid-hypoplastic-sand
 abstract: >-
   MATLAB implementation of a hybrid hypoplastic constitutive model for sands
-  under monotonic and cyclic loading: hypoplasticity of von Wolffersdorff
-  (1996), intergranular strain of Niemunis and Herle (1997), fabric evolution
-  and semifluidized state after Liao et al. (2022), and coupled cyclic and
-  monotonic strain memories. Element-test driver, the calibrated parameter sets
-  of Karlsruhe fine sand and Bio-Bio sand, and a script that reproduces the main
-  results of the accompanying MSc thesis.
+  under monotonic and cyclic loading: base law of Wu et al. (2017) in the form
+  of Qian et al. (2023), intergranular strain of Niemunis and Herle (1997),
+  fabric tensor, circular critical surface and semifluidized state after Liao et
+  al. (2022), and two scalar strain memories, cyclic and monotonic. Element-test
+  driver, the calibrated parameter sets of Karlsruhe fine sand and Bio-Bio sand,
+  and a script that reproduces the main results of the accompanying MSc thesis.
 # MIT covers the work of J. Rozas P.; the original portions of the driver and data/KFS: NOTICE.md
 license: MIT
-version: "2026.10.1"
+version: "2026.12"
 keywords:
   - hypoplasticity
   - constitutive modelling

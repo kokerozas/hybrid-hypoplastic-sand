@@ -63,9 +63,10 @@ Values of the sets in `params/params_KFS.m` (`'cyclic'`) and `params/params_BBS.
 | 42 | `tent` | inactive with c_h = 0 | hyp_stif | 2 | 2 |
 | 43 | `f_l` | optional; when absent or 0 the core uses f_l = 0.01 (Liao et al. 2022) | hyp_stif | — | — |
 
-The monotonic set of KFS (`params_KFS('monotonic')`) differs in slots 2 (1e-4), 22 (7.4), 23 (8),
-26 (0.06369) and 27 (4.5). The `'monotonic'` set of BBS differs in slots 7–9 (0.610, 0.990, 1.1385),
-12 (2.2), 21 (8.0), 26 (0.15), 34 (20), the documentary slot 28 and z(0) = 0.5 (−1,−1,2,0,0,0)/√6.
+The monotonic set of KFS (`params_KFS('monotonic')`) differs in slots 2 (1e-4), 22 (7.4), 23 (8), 26
+(0.06369) and 27 (4.5); slots 22–27 act only below p_th, which the monotonic tests do not reach. The
+`'monotonic'` set of BBS differs in slots 7–9 (0.610, 0.990, 1.1385), 12 (2.2), 21 (8.0), 26 (0.15), 34
+(20), the documentary slot 28 and z(0) = 0.5 (−1,−1,2,0,0,0)/√6.
 
 ## The state vector `y` (31)
 

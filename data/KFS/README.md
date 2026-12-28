@@ -3,8 +3,8 @@
 Test data from Part I of the database of Wichtmann & Triantafyllidis (2016), *Acta Geotechnica* 11(4),
 739–761 (see `NOTICE.md`). Only the tests used in the thesis are included, one
 folder per test type, each with an index file written by the author. The TCU index lists the 22
-cyclic tests of the database; only the six used are included. The tests with strain cycles used in
-the thesis are not included.
+cyclic tests of the database; only the six used in the calibration are included. The other 16 and the
+tests with strain cycles used in the thesis are not included; the authors of the database offer them.
 
 | folder | index (one row per test) | files | columns used |
 |---|---|---|---|
