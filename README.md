@@ -157,10 +157,10 @@ with ρ = ‖δ‖/R ≤ 1, δ̂ = δ/‖δ‖ and ⟨·⟩ the Macaulay bracket
 `model/M_istr.m` (L74–80) and is selected by `parms(36) = 1`, which both parameter files enforce; the
 map from each equation to its line of code is in `docs/NOMENCLATURE.md`.
 
-The form of y_δ was developed with the assistance of Claude (Anthropic) by a procedure based on
-requirements and automated tests. The requirements were fixed before any candidate form was
-evaluated: y_δ bounded in [0, 1], independent of the stress level and of the step size, exactly zero at
-a reversal, ε_cyc kept in [0, 1], and continuity as ‖ε̇‖ → 0. Candidate forms were screened on stored
+The form of y_δ was developed by a procedure based on requirements and automated tests. The
+requirements were fixed before any candidate form was evaluated: y_δ bounded in [0, 1], independent of
+the stress level and of the step size, exactly zero at a reversal, ε_cyc kept in [0, 1], and
+continuity as ‖ε̇‖ → 0. Candidate forms were screened on stored
 state histories of element tests. The selected one entered `model/M_istr.m` behind the switch
 `parms(36)`; with the switch off the code reproduced the stored results to round-off.
 `tests/test_ydelta.m` checks the six requirements. The author ran the tests, reviewed the code and

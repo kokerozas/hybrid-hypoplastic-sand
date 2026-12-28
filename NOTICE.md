@@ -31,9 +31,9 @@ quoted in `driver_HYP_istr.m`. The modifications and the constitutive equations 
 License. `tests/` is under the MIT License.
 
 The form of the detector y_δ of the cyclic memory (`model/M_istr.m` L74–80) and its test
-`tests/test_ydelta.m` were developed with the assistance of Claude (Anthropic) by a procedure based on
-requirements and automated tests (`README.md`, "Cyclic memory and the detector y_δ"). The author
-reviewed them and takes responsibility for them.
+`tests/test_ydelta.m` were developed by a procedure based on requirements and automated tests
+(`README.md`, "Cyclic memory and the detector y_δ"). The author reviewed them and takes responsibility
+for them.
 
 Bardet, J.P., Choucair, W. (1991). A linearized integration technique for incremental constitutive
 equations. *International Journal for Numerical and Analytical Methods in Geomechanics* 15(1), 1–19.
